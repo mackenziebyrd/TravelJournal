@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Travel Journal</title>
+
+  <!-- Leaflet CSS (map library) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <!-- Your styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>My Travel Journal</h1>
+    <button id="toggle-sidebar" class="header-toggle">
+      Hide journal
+    </button>
+  </header>
+
+  <div class="app-layout">
+    <!-- Map area -->
+    <div id="map"></div>
+
+    <!-- Sidebar / form -->
+    <aside class="sidebar" id="journal-sidebar">
+      <h2>Add a Trip</h2>
+      <p class="hint">
+        Click on the map to choose a location, or search for a place below.
+      </p>
+
+      <!-- Location search -->
+      <form id="search-form" class="search-form">
+        <label>
+          Search location
+          <input
+            type="text"
+            id="search-query"
+            placeholder="e.g. Paris, France"
+          />
+        </label>
+        <button type="submit">Find on Map</button>
+      </form>
+
+      <form id="trip-form">
+        <label>
+          Trip title
+          <input type="text" id="trip-title" required />
+        </label>
+
+        <label>
+          Trip dates
+          <input
+            type="text"
+            id="trip-dates"
+            placeholder="e.g. June 5–12, 2025"
+          />
+        </label>
+
+        <label>
+          Description
+          <textarea id="trip-description" rows="4" required></textarea>
+        </label>
+
+        <label>
+          Image URL (optional)
+          <input
+            type="url"
+            id="trip-image-url"
+            placeholder="https://example.com/my-photo.jpg"
+          />
+        </label>
+
+        <label>
+          PDF URL (optional)
+          <input
+            type="url"
+            id="trip-pdf-url"
+            placeholder="https://example.com/my-trip.pdf"
+          />
+        </label>
+
+        <label>
+          Upload image or PDF (optional)
+          <input
+            type="file"
+            id="trip-file"
+            accept="image/*,application/pdf"
+          />
+        </label>
+
+        <!-- Hidden fields for coordinates (set when map is clicked or search succeeds) -->
+        <input type="hidden" id="trip-lat" />
+        <input type="hidden" id="trip-lng" />
+
+        <button type="submit" id="save-trip" disabled>
+          Save Trip
+        </button>
+      </form>
+
+      <section class="trip-list" id="trip-list">
+        <!-- Trips will be listed here by script.js -->
+      </section>
+      <section class="featured-image" id="featured-image-panel">
+        <h3 class="featured-image-title" id="featured-image-title">
+          Current trip image
+        </h3>
+        <div class="featured-image-frame" id="featured-image-frame">
+          <span class="featured-image-empty">
+            Select a trip or add one to see its image here.
+          </span>
+        </div>
+      </section>
+      <div class="note">
+        You can either paste an online Image/PDF URL, or choose a file from your
+        computer using the upload field. Files stay only in your browser and
+        disappear if you reload the page.
+      </div>
+    </aside>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Your script -->
+  <script src="script.js"></script>
+</body>
+</html>
